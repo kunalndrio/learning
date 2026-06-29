@@ -1,0 +1,39 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Book List</title>
+
+</head>
+<body>
+<h2>All Books</h2>
+
+<a href="/book/add">Add New Book</a>
+<br>
+<br>
+<table border="1">
+<tr>
+ <th>ID</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Status</th>
+        <th>Action</th>
+</tr>
+
+<tr th:each="book:${books}">
+<td th:text="${book.id}"></td>
+<td th:text=${book.title}></td>
+<td th:text=${book.category}></td>
+<td th:text="${book.price}"></td>
+        <td th:text="${book.status}"></td>
+ <td>
+            <a th:href="@{/book/delete/{id}(id=${book.id})}"
+               onclick="return confirm('Are you sure?')">
+                Delete
+            </a>
+
+</tr>
+
+</table>
+</body>
+</html>

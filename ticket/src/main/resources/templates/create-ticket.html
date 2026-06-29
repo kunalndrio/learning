@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create Ticket</title>
+</head>
+<body>
+
+<h2>Create Ticket</h2>
+
+<form action="/ticket/save" method="post">
+
+    <label>Title</label><br>
+    <input type="text" name="title"><br><br>
+
+    <label>Description</label><br>
+    <textarea name="description"></textarea><br><br>
+
+    <label>Priority</label><br>
+    <select name="priority">
+        <option>Low</option>
+        <option>Medium</option>
+        <option>High</option>
+    </select><br><br>
+
+    <label>Status</label><br>
+    <select name="status">
+        <option>Open</option>
+        <option>In Progress</option>
+        <option>Closed</option>
+    </select><br><br>
+
+    <button type="submit">Save Ticket</button>
+
+</form>
+
+</body>
+</html>
